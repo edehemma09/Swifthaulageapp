@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwiftHaul Logistics – Fast. Reliable. Delivered.</title>
+  <meta name="description" content="SwiftHaul is a professional logistics company offering express delivery, freight, warehousing and supply chain solutions across Nigeria and beyond." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Delivery+New:wght@400;700&family=Arial:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dhl-red: #D40511;
+      --dhl-yellow: #FFCC00;
+      --dhl-dark: #1a1a1a;
+      --dhl-gray: #f5f5f5;
+      --dhl-mid: #666;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', Arial, sans-serif; background: #fff; color: #1a1a1a; }
+    html { scroll-behavior: smooth; }
+
+    /* NAV */
+    .top-bar { background: #1a1a1a; color: #ccc; font-size: 12px; padding: 6px 0; }
+    .top-bar a { color: #ccc; text-decoration: none; }
+    .top-bar a:hover { color: #FFCC00; }
+    .navbar { background: #D40511; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: stretch; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; padding: 10px 0; }
+    .logo-box { background: #FFCC00; padding: 8px 16px; display: flex; align-items: center; }
+    .logo-text { font-size: 28px; font-weight: 900; color: #D40511; letter-spacing: -1px; line-height: 1; }
+    .logo-sub { font-size: 10px; font-weight: 700; color: #D40511; letter-spacing: 3px; text-transform: uppercase; margin-top: 1px; }
+    .nav-links { display: flex; align-items: stretch; }
+    .nav-links a { color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 0 18px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .nav-links a:hover, .nav-links a.active { border-bottom-color: #FFCC00; color: #FFCC00; }
+    .nav-track-btn { background: #FFCC00; color: #D40511 !important; font-weight: 800 !important; border-bottom: none !important; padding: 0 24px !important; }
+    .nav-track-btn:hover { background: #e6b800; color: #D40511 !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 15px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+    .mobile-nav { display: none; background: #b8000e; padding: 10px 0; }
+    .mobile-nav a { display: block; color: #fff; text-decoration: none; padding: 12px 20px; font-size: 14px; font-weight: 600; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .mobile-nav a:last-child { background: #FFCC00; color: #D40511; border: none; text-align: center; font-weight: 800; }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(212,5,17,0.88) 0%, rgba(26,26,26,0.7) 60%, rgba(0,0,0,0.3) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 80px 20px 60px; }
+    .hero-tag { display: inline-block; background: #FFCC00; color: #D40511; font-size: 11px; font-weight: 800; padding: 4px 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 900; color: #fff; line-height: 1.1; max-width: 620px; text-transform: uppercase; }
+    .hero h1 span { color: #FFCC00; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 16px; margin-top: 16px; max-width: 500px; line-height: 1.6; }
+
+    /* TRACKING BOX */
+    .track-box { background: #FFCC00; padding: 28px 32px; max-width: 640px; margin-top: 36px; }
+    .track-box h3 { font-size: 14px; font-weight: 800; color: #1a1a1a; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .track-input-row { display: flex; gap: 0; }
+    .track-input-row input { flex: 1; border: none; padding: 14px 16px; font-size: 15px; color: #1a1a1a; outline: none; border: 2px solid transparent; }
+    .track-input-row input:focus { border-color: #D40511; }
+    .track-input-row input::placeholder { color: #999; }
+    .track-btn { background: #D40511; color: #fff; border: none; padding: 14px 28px; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .track-btn:hover { background: #b8000e; }
+
+    /* STATS BAR */
+    .stats-bar { background: #1a1a1a; padding: 20px 0; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+    .stat-item { border-right: 1px solid rgba(255,255,255,0.1); padding: 10px; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 28px; font-weight: 900; color: #FFCC00; }
+    .stat-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* SECTIONS */
+    .section-pad { padding: 70px 20px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag { font-size: 11px; font-weight: 800; color: #D40511; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; }
+    .section-title { font-size: clamp(22px, 3vw, 36px); font-weight: 900; color: #1a1a1a; text-transform: uppercase; line-height: 1.2; }
+    .section-title span { color: #D40511; }
+    .section-line { width: 48px; height: 4px; background: #D40511; margin: 16px 0 24px; }
+
+    /* SERVICE CARDS */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+    .svc-card { background: #fff; border: 1px solid #e8e8e8; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .svc-card:hover { box-shadow: 0 8px 32px rgba(212,5,17,0.12); transform: translateY(-4px); }
+    .svc-card img { width: 100%; height: 200px; object-fit: cover; }
+    .svc-card-body { padding: 20px; border-top: 3px solid #D40511; }
+    .svc-card-body h3 { font-size: 16px; font-weight: 800; color: #1a1a1a; text-transform: uppercase; }
+    .svc-card-body p { font-size: 13px; color: #666; margin-top: 8px; line-height: 1.6; }
+    .svc-link { display: inline-block; margin-top: 14px; color: #D40511; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+    .svc-link:hover { text-decoration: underline; }
+
+    /* WHY US */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 40px; }
+    .why-item { padding: 28px; background: #f5f5f5; border-left: 4px solid #D40511; }
+    .why-icon { font-size: 32px; margin-bottom: 14px; }
+    .why-item h4 { font-size: 14px; font-weight: 800; text-transform: uppercase; color: #1a1a1a; margin-bottom: 8px; }
+    .why-item p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* NETWORK BANNER */
+    .network-banner { position: relative; min-height: 340px; display: flex; align-items: center; overflow: hidden; }
+    .network-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .network-overlay { position: absolute; inset: 0; background: rgba(212,5,17,0.88); }
+    .network-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+    .network-content h2 { font-size: clamp(22px, 4vw, 42px); font-weight: 900; color: #fff; text-transform: uppercase; max-width: 600px; line-height: 1.2; }
+    .network-content h2 span { color: #FFCC00; }
+    .network-content p { color: rgba(255,255,255,0.85); font-size: 15px; margin-top: 12px; max-width: 500px; }
+    .btn-yellow { background: #FFCC00; color: #D40511; font-weight: 800; padding: 14px 32px; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; border: none; cursor: pointer; margin-top: 24px; display: inline-block; text-decoration: none; transition: background 0.2s; }
+    .btn-yellow:hover { background: #e6b800; }
+    .btn-red { background: #D40511; color: #fff; font-weight: 800; padding: 14px 32px; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; border: none; cursor: pointer; display: inline-block; text-decoration: none; transition: background 0.2s; }
+    .btn-red:hover { background: #b8000e; }
+
+    /* TESTIMONIALS */
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .testi-card { padding: 28px; background: #fff; border: 1px solid #e8e8e8; border-top: 4px solid #FFCC00; }
+    .testi-card p { font-size: 14px; color: #444; line-height: 1.7; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .testi-author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #D40511; }
+    .testi-author .name { font-size: 13px; font-weight: 800; color: #1a1a1a; }
+    .testi-author .role { font-size: 11px; color: #999; }
+
+    /* ABOUT PAGE */
+    .about-hero { position: relative; min-height: 380px; display: flex; align-items: center; overflow: hidden; }
+    .about-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .about-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(212,5,17,0.9) 0%, rgba(26,26,26,0.6) 100%); }
+    .breadcrumb { font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .breadcrumb span { color: #FFCC00; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .two-col img { width: 100%; height: 400px; object-fit: cover; }
+    .timeline { margin-top: 32px; }
+    .timeline-item { display: flex; gap: 20px; margin-bottom: 28px; }
+    .timeline-year { background: #D40511; color: #fff; font-weight: 900; font-size: 13px; padding: 6px 12px; height: fit-content; white-space: nowrap; }
+    .timeline-text h4 { font-size: 14px; font-weight: 800; color: #1a1a1a; text-transform: uppercase; }
+    .timeline-text p { font-size: 13px; color: #666; margin-top: 4px; line-height: 1.6; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+    .team-card img { width: 100%; height: 240px; object-fit: cover; }
+    .team-card-body { padding: 16px; background: #f5f5f5; border-top: 3px solid #D40511; }
+    .team-card-body h4 { font-size: 14px; font-weight: 800; text-transform: uppercase; color: #1a1a1a; }
+    .team-card-body p { font-size: 12px; color: #D40511; font-weight: 600; margin-top: 2px; }
+
+    /* SERVICES PAGE */
+    .services-full-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top: 40px; }
+    .svc-full-card { background: #fff; border: 1px solid #e8e8e8; overflow: hidden; }
+    .svc-full-card img { width: 100%; height: 220px; object-fit: cover; }
+    .svc-full-body { padding: 28px; border-top: 4px solid #D40511; }
+    .svc-full-body h3 { font-size: 18px; font-weight: 900; text-transform: uppercase; color: #1a1a1a; }
+    .svc-full-body p { font-size: 14px; color: #555; margin-top: 10px; line-height: 1.7; }
+    .svc-full-body ul { margin-top: 14px; padding-left: 0; list-style: none; }
+    .svc-full-body ul li { font-size: 13px; color: #444; padding: 5px 0; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 8px; }
+    .svc-full-body ul li::before { content: '▶'; color: #D40511; font-size: 9px; }
+
+    /* CONTACT PAGE */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-top: 50px; }
+    .contact-form { background: #f5f5f5; padding: 36px; }
+    .contact-form h3 { font-size: 16px; font-weight: 800; text-transform: uppercase; color: #1a1a1a; margin-bottom: 20px; border-bottom: 3px solid #D40511; padding-bottom: 12px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #ddd; font-size: 14px; color: #1a1a1a; background: #fff; outline: none; font-family: 'Inter', sans-serif; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #D40511; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .contact-info-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid #e8e8e8; }
+    .contact-icon { width: 44px; height: 44px; background: #D40511; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; flex-shrink: 0; }
+    .contact-info-item h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; color: #1a1a1a; margin-bottom: 4px; }
+    .contact-info-item p { font-size: 13px; color: #666; line-height: 1.5; }
+    .map-box { margin-top: 28px; background: #e8e8e8; height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .map-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* TRACKING MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { background: #D40511; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { color: #fff; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .modal-close { color: #fff; font-size: 24px; cursor: pointer; line-height: 1; background: none; border: none; }
+    .modal-body { padding: 28px; }
+    .track-status-bar { background: #FFCC00; padding: 14px 20px; margin-bottom: 24px; }
+    .track-status-bar .status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1a1a1a; }
+    .track-status-bar .status-value { font-size: 20px; font-weight: 900; color: #D40511; margin-top: 2px; }
+    .track-info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .track-info-row .label { color: #999; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+    .track-info-row .value { color: #1a1a1a; font-weight: 700; text-align: right; }
+    .modal-footer { padding: 20px 28px; background: #f5f5f5; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* FOOTER */
+    .footer { background: #1a1a1a; color: #ccc; }
+    .footer-top { max-width: 1200px; margin: 0 auto; padding: 50px 20px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-logo { background: #FFCC00; padding: 8px 16px; display: inline-flex; align-items: center; margin-bottom: 16px; }
+    .footer-logo-text { font-size: 24px; font-weight: 900; color: #D40511; letter-spacing: -1px; }
+    .footer-desc { font-size: 13px; line-height: 1.7; }
+    .footer-col h4 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #fff; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #D40511; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { color: #999; text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #FFCC00; }
+    .footer-bottom { background: #111; padding: 16px 20px; text-align: center; font-size: 12px; color: #666; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .mobile-nav.open { display: block; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; gap: 30px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .track-input-row { flex-direction: column; }
+      .track-btn { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div style="max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+    <span>📞 +234 800 SWIFTHAUL &nbsp;|&nbsp; ✉️ info@swifthaul.ng</span>
+    <span><a href="#">Nigeria</a> &nbsp;|&nbsp; <a href="#">Track & Trace</a> &nbsp;|&nbsp; <a href="#">Login</a></span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-logo">
+      <div class="logo-box">
+        <div>
+          <div class="logo-text">SWIFTHAUL</div>
+          <div class="logo-sub">LOGISTICS</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="showPage('home',this)">Home</a>
+      <a href="#" onclick="showPage('about',this)">About</a>
+      <a href="#" onclick="showPage('services',this)">Services</a>
+      <a href="#" onclick="showPage('contact',this)">Contact</a>
+      <a href="#" class="nav-track-btn" onclick="showPage('track',this)">Track Shipment</a>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#" onclick="showPage('home',this);toggleMobile()">Home</a>
+    <a href="#" onclick="showPage('about',this);toggleMobile()">About</a>
+    <a href="#" onclick="showPage('services',this);toggleMobile()">Services</a>
+    <a href="#" onclick="showPage('contact',this);toggleMobile()">Contact</a>
+    <a href="#" onclick="showPage('track',this);toggleMobile()">Track Shipment</a>
+  </div>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&fit=crop&crop=center" alt="Logistics warehouse" class="hero-img" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🚚 Express &amp; Freight Solutions</div>
+      <h1>Delivering<br/><span>Excellence</span><br/>Worldwide</h1>
+      <p>Nigeria's most trusted logistics partner. From express courier to heavy freight — we move what matters, fast.</p>
+
+      <!-- TRACKING BOX -->
+      <div class="track-box">
+        <h3>📦 Track Your Shipment</h3>
+        <div class="track-input-row">
+          <input type="text" id="hero-track-input" placeholder="Enter tracking number e.g. SH-2024-001234" />
+          <button class="track-btn" onclick="doTrack()">Track Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">220+</div><div class="stat-label">Countries Served</div></div>
+      <div class="stat-item"><div class="stat-num">500K+</div><div class="stat-label">Deliveries/Year</div></div>
+      <div class="stat-item"><div class="stat-num">98.7%</div><div class="stat-label">On-Time Rate</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Live Support</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <div class="section-pad" style="background:#fff;">
+    <div class="section-inner">
+      <p class="section-tag">What We Offer</p>
+      <h2 class="section-title">Our <span>Core Services</span></h2>
+      <div class="section-line"></div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=300&fit=crop&crop=center" alt="Express Courier" />
+          <div class="svc-card-body">
+            <h3>Express Courier</h3>
+            <p>Same-day and next-day delivery across Nigeria. Your urgent packages handled with care and speed.</p>
+            <a href="#" class="svc-link" onclick="showPage('services',null)">Learn More ▶</a>
+          </div>
+        </div>
+        <div class="svc-card">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&h=300&fit=crop&crop=center" alt="Freight Shipping" />
+          <div class="svc-card-body">
+            <h3>Freight Shipping</h3>
+            <p>Air, sea and road freight for heavy cargo. Reliable international shipping to 220+ countries.</p>
+            <a href="#" class="svc-link" onclick="showPage('services',null)">Learn More ▶</a>
+          </div>
+        </div>
+        <div class="svc-card">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=300&fit=crop&crop=center" alt="Warehousing" />
+          <div class="svc-card-body">
+            <h3>Warehousing</h3>
+            <p>Secure, climate-controlled storage facilities across major Nigerian cities with real-time inventory tracking.</p>
+            <a href="#" class="svc-link" onclick="showPage('services',null)">Learn More ▶</a>
+          </div>
+        </div>
+        <div class="svc-card">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600&h=300&fit=crop&crop=center" alt="Supply Chain" />
+          <div class="svc-card-body">
+            <h3>Supply Chain</h3>
+            <p>End-to-end supply chain management. Optimize your logistics from procurement to last-mile delivery.</p>
+            <a href="#" class="svc-link" onclick="showPage('services',null)">Learn More ▶</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div class="section-pad" style="background:#f5f5f5;">
+    <div class="section-inner">
+      <p class="section-tag">Why Choose Us</p>
+      <h2 class="section-title">The <span>SwiftHaul</span> Advantage</h2>
+      <div class="section-line"></div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🌍</div>
+          <h4>Global Network</h4>
+          <p>220+ countries and territories. Your shipment moves seamlessly across borders with our established partners.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <h4>Speed & Reliability</h4>
+          <p>98.7% on-time delivery rate. Express options for when timing is critical to your business.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📡</div>
+          <h4>Real-Time Tracking</h4>
+          <p>Track every shipment in real-time. Know exactly where your parcel is at every stage of delivery.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🔒</div>
+          <h4>Secure Handling</h4>
+          <p>Insurance options and secure handling protocols for valuable and fragile shipments.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💼</div>
+          <h4>Business Solutions</h4>
+          <p>Tailored logistics solutions for SMEs and enterprises. Volume discounts and dedicated account managers.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">📞</div>
+          <h4>24/7 Support</h4>
+          <p>Round-the-clock customer support. Our team is always available to resolve issues and answer queries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NETWORK BANNER -->
+  <div class="network-banner">
+    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&fit=crop&crop=center" alt="Cargo plane logistics" />
+    <div class="network-overlay"></div>
+    <div class="network-content">
+      <h2>Our Network.<br/>Your <span>Competitive Edge.</span></h2>
+      <p>With hubs in Lagos, Abuja, Port Harcourt, Kano and Enugu — we're always close to your business. And with our global partners, we reach every corner of the world.</p>
+      <a href="#" class="btn-yellow" onclick="showPage('services',null)">Explore Our Network</a>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section-pad" style="background:#fff;">
+    <div class="section-inner">
+      <p class="section-tag">Client Stories</p>
+      <h2 class="section-title">Trusted by <span>Businesses</span></h2>
+      <div class="section-line"></div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"SwiftHaul has transformed our supply chain. We ship to 12 countries and never miss a deadline. Their tracking system is exceptional."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Client" />
+            <div><div class="name">Chukwudi Nnamdi</div><div class="role">CEO, Lagos Import Co.</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p>"The express courier service is unmatched in Nigeria. Same-day delivery, real-time updates, and professional handling every single time."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&h=80&fit=crop&crop=face" alt="Client" />
+            <div><div class="name">Amina Bello</div><div class="role">Director, Kano Textiles Ltd</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p>"We moved our entire warehousing to SwiftHaul. The inventory system, the staff, the facilities — world-class. Highly recommended."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&crop=face" alt="Client" />
+            <div><div class="name">Emeka Okafor</div><div class="role">MD, Delta Distributors</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div style="background:#D40511;padding:60px 20px;text-align:center;">
+    <p style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,0.7);margin-bottom:12px;">Ready to Ship?</p>
+    <h2 style="font-size:clamp(22px,4vw,40px);font-weight:900;color:#fff;text-transform:uppercase;max-width:600px;margin:0 auto;">Get A <span style="color:#FFCC00;">Free Quote</span> Today</h2>
+    <p style="color:rgba(255,255,255,0.8);margin-top:12px;font-size:15px;">Speak to our logistics experts and get a tailored shipping solution.</p>
+    <a href="#" class="btn-yellow" style="margin-top:28px;" onclick="showPage('contact',null)">Request a Quote</a>
+  </div>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="about" class="page">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1600&fit=crop&crop=center" alt="Logistics warehouse" />
+    <div class="about-hero-overlay"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 20px;">
+      <div class="breadcrumb">Home &nbsp;/&nbsp; <span>About Us</span></div>
+      <h1 style="font-size:clamp(26px,5vw,52px);font-weight:900;color:#fff;text-transform:uppercase;max-width:600px;line-height:1.1;">Who We <span style="color:#FFCC00;">Are</span></h1>
+      <p style="color:rgba(255,255,255,0.85);font-size:16px;margin-top:14px;max-width:520px;line-height:1.7;">Nigeria's premier logistics company, delivering excellence since 2010.</p>
+    </div>
+  </div>
+
+  <div class="section-pad" style="background:#fff;">
+    <div class="section-inner">
+      <div class="two-col">
+        <div>
+          <p class="section-tag">Our Story</p>
+          <h2 class="section-title">Built on <span>Trust</span> &amp; Speed</h2>
+          <div class="section-line"></div>
+          <p style="color:#555;font-size:14px;line-height:1.8;margin-bottom:16px;">SwiftHaul Logistics was founded in Lagos in 2010 with one truck and a bold vision: to make world-class logistics accessible to every Nigerian business. Today, we operate a fleet of over 500 vehicles, 12 warehouses, and a global network spanning 220+ countries.</p>
+          <p style="color:#555;font-size:14px;line-height:1.8;">From small e-commerce parcels to multi-ton industrial cargo, we handle every shipment with the same commitment to speed, security, and reliability that has made us Nigeria's most trusted logistics partner.</p>
+          <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div style="background:#f5f5f5;padding:20px;border-top:3px solid #D40511;text-align:center;">
+              <div style="font-size:32px;font-weight:900;color:#D40511;">500+</div>
+              <div style="font-size:12px;color:#666;text-transform:uppercase;margin-top:4px;">Fleet Vehicles</div>
+            </div>
+            <div style="background:#f5f5f5;padding:20px;border-top:3px solid #D40511;text-align:center;">
+              <div style="font-size:32px;font-weight:900;color:#D40511;">12</div>
+              <div style="font-size:12px;color:#666;text-transform:uppercase;margin-top:4px;">Warehouse Hubs</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=700&h=500&fit=crop&crop=center" alt="Logistics operations" style="width:100%;height:420px;object-fit:cover;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="section-pad" style="background:#f5f5f5;">
+    <div class="section-inner">
+      <p class="section-tag">Our Journey</p>
+      <h2 class="section-title">Company <span>Milestones</span></h2>
+      <div class="section-line"></div>
+      <div class="two-col" style="gap:40px;">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2010</div>
+            <div class="timeline-text"><h4>Founded in Lagos</h4><p>Started with 1 truck and a vision to transform Nigerian logistics.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2013</div>
+            <div class="timeline-text"><h4>First Warehouse Hub</h4><p>Opened our first 5,000 sqm warehouse in Lagos mainland.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2016</div>
+            <div class="timeline-text"><h4>National Expansion</h4><p>Expanded to Abuja, Port Harcourt, Kano — 100 vehicle fleet.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2019</div>
+            <div class="timeline-text"><h4>International Launch</h4><p>Launched international freight service to 50+ countries.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-text"><h4>500K Deliveries</h4><p>Crossed 500,000 annual deliveries. 220+ countries served.</p></div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=700&h=480&fit=crop&crop=center" alt="Logistics growth" style="width:100%;height:400px;object-fit:cover;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION VISION -->
+  <div class="section-pad" style="background:#1a1a1a;">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;">
+        <div style="padding:32px;background:#252525;border-top:4px solid #D40511;">
+          <div style="font-size:36px;margin-bottom:14px;">🎯</div>
+          <h3 style="font-size:18px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:12px;">Our Mission</h3>
+          <p style="color:#aaa;font-size:14px;line-height:1.7;">To deliver reliable, affordable, and innovative logistics solutions that empower Nigerian businesses to compete globally.</p>
+        </div>
+        <div style="padding:32px;background:#252525;border-top:4px solid #FFCC00;">
+          <div style="font-size:36px;margin-bottom:14px;">🔭</div>
+          <h3 style="font-size:18px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:12px;">Our Vision</h3>
+          <p style="color:#aaa;font-size:14px;line-height:1.7;">To be Africa's most trusted logistics brand — connecting every corner of the continent to the world.</p>
+        </div>
+        <div style="padding:32px;background:#252525;border-top:4px solid #D40511;">
+          <div style="font-size:36px;margin-bottom:14px;">⭐</div>
+          <h3 style="font-size:18px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:12px;">Our Values</h3>
+          <p style="color:#aaa;font-size:14px;line-height:1.7;">Speed. Integrity. Innovation. Customer-first. Every decision we make is guided by these four pillars.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div id="services" class="page">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1600&fit=crop&crop=center" alt="Freight Services" />
+    <div class="about-hero-overlay"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 20px;">
+      <div class="breadcrumb">Home &nbsp;/&nbsp; <span>Services</span></div>
+      <h1 style="font-size:clamp(26px,5vw,52px);font-weight:900;color:#fff;text-transform:uppercase;max-width:600px;line-height:1.1;">Our <span style="color:#FFCC00;">Services</span></h1>
+      <p style="color:rgba(255,255,255,0.85);font-size:16px;margin-top:14px;max-width:520px;line-height:1.7;">Comprehensive logistics solutions for businesses and individuals.</p>
+    </div>
+  </div>
+
+  <div class="section-pad">
+    <div class="section-inner">
+      <div class="services-full-grid">
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=300&fit=crop&crop=center" alt="Express Courier" />
+          <div class="svc-full-body">
+            <h3>Express Courier</h3>
+            <p>Urgent deliveries across Nigeria handled with speed and precision. Same-day, next-day, and time-definite options available.</p>
+            <ul>
+              <li>Same-day delivery within Lagos</li>
+              <li>Next-day delivery nationwide</li>
+              <li>Time-definite delivery windows</li>
+              <li>Door-to-door pickup & delivery</li>
+              <li>Real-time SMS/email alerts</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700&h=300&fit=crop&crop=center" alt="Air Freight" />
+          <div class="svc-full-body">
+            <h3>Air Freight</h3>
+            <p>Fast international shipping via air for time-sensitive cargo. We partner with major airlines for priority cargo space.</p>
+            <ul>
+              <li>Priority air cargo booking</li>
+              <li>Customs clearance assistance</li>
+              <li>220+ international destinations</li>
+              <li>Dangerous goods handling</li>
+              <li>Temperature-controlled options</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=700&h=300&fit=crop&crop=center" alt="Road Freight" />
+          <div class="svc-full-body">
+            <h3>Road Freight</h3>
+            <p>Full truck load (FTL) and less-than-truck load (LTL) options for domestic cargo across all 36 states.</p>
+            <ul>
+              <li>FTL & LTL options</li>
+              <li>GPS-tracked fleet</li>
+              <li>Refrigerated trucks available</li>
+              <li>Hazardous materials transport</li>
+              <li>Dedicated routes: Lagos–Abuja–PH</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&h=300&fit=crop&crop=center" alt="Warehousing" />
+          <div class="svc-full-body">
+            <h3>Warehousing & Storage</h3>
+            <p>Secure, modern warehousing facilities across Nigeria with real-time inventory management and 24/7 CCTV monitoring.</p>
+            <ul>
+              <li>12 warehouses nationwide</li>
+              <li>Climate-controlled storage</li>
+              <li>Real-time inventory tracking</li>
+              <li>Pick, pack & dispatch services</li>
+              <li>Flexible short & long-term leasing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&h=300&fit=crop&crop=center" alt="E-commerce" />
+          <div class="svc-full-body">
+            <h3>E-commerce Fulfillment</h3>
+            <p>End-to-end e-commerce logistics. We integrate with Jumia, Konga, Shopify and custom platforms.</p>
+            <ul>
+              <li>API integration with all major platforms</li>
+              <li>Automated order fulfillment</li>
+              <li>Returns management</li>
+              <li>Cash-on-delivery handling</li>
+              <li>Seller dashboards & reports</li>
+            </ul>
+          </div>
+        </div>
+        <div class="svc-full-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&h=300&fit=crop&crop=center" alt="Supply Chain" />
+          <div class="svc-full-body">
+            <h3>Supply Chain Management</h3>
+            <p>Full-scope supply chain solutions from procurement to last-mile delivery. Designed for high-volume businesses.</p>
+            <ul>
+              <li>Procurement & vendor management</li>
+              <li>Demand forecasting</li>
+              <li>Distribution network design</li>
+              <li>Last-mile optimization</li>
+              <li>Dedicated account managers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#D40511;padding:60px 20px;text-align:center;">
+    <h2 style="font-size:clamp(22px,4vw,38px);font-weight:900;color:#fff;text-transform:uppercase;">Need a <span style="color:#FFCC00;">Custom Solution?</span></h2>
+    <p style="color:rgba(255,255,255,0.8);margin-top:12px;font-size:15px;max-width:500px;margin-left:auto;margin-right:auto;">Talk to our logistics consultants and get a solution built for your business needs.</p>
+    <a href="#" class="btn-yellow" style="margin-top:24px;" onclick="showPage('contact',null)">Get a Custom Quote</a>
+  </div>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="contact" class="page">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600&fit=crop&crop=center" alt="Contact us" />
+    <div class="about-hero-overlay"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 20px;">
+      <div class="breadcrumb">Home &nbsp;/&nbsp; <span>Contact</span></div>
+      <h1 style="font-size:clamp(26px,5vw,52px);font-weight:900;color:#fff;text-transform:uppercase;line-height:1.1;">Contact <span style="color:#FFCC00;">Us</span></h1>
+      <p style="color:rgba(255,255,255,0.85);font-size:16px;margin-top:14px;max-width:500px;line-height:1.7;">Get in touch with our team for shipments, quotes, or general enquiries.</p>
+    </div>
+  </div>
+
+  <div class="section-pad">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <form onsubmit="handleContactForm(event)">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" required placeholder="e.g. Chukwudi Nnamdi" />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" required placeholder="you@company.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+234 800 000 0000" />
+            </div>
+            <div class="form-group">
+              <label>Subject *</label>
+              <select>
+                <option>General Enquiry</option>
+                <option>Request a Quote</option>
+                <option>Tracking Issue</option>
+                <option>Partnership</option>
+                <option>Complaint</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea required placeholder="Write your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn-red" style="width:100%;padding:14px;">Send Message</button>
+          </form>
+          <div id="contact-success" style="display:none;margin-top:16px;background:#e8f5e9;border-left:4px solid #4caf50;padding:14px;font-size:13px;color:#2e7d32;font-weight:600;">
+            ✅ Message sent! We'll respond within 4 business hours.
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Head Office</h4>
+              <p>15 Logistics Avenue, Victoria Island<br/>Lagos, Nigeria</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+234 800 SWIFTHAUL<br/>+234 1 234 5678</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@swifthaul.ng<br/>support@swifthaul.ng</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Mon – Fri: 8:00 AM – 6:00 PM WAT<br/>Sat: 9:00 AM – 2:00 PM WAT</p>
+            </div>
+          </div>
+          <div class="map-box">
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=700&h=300&fit=crop" alt="Lagos Map" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFICES -->
+      <div style="margin-top:60px;">
+        <p class="section-tag">Our Offices</p>
+        <h2 class="section-title">Find Us <span>Nationwide</span></h2>
+        <div class="section-line"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:32px;">
+          <div style="padding:24px;border:1px solid #e8e8e8;border-top:3px solid #D40511;">
+            <h4 style="font-weight:800;font-size:14px;text-transform:uppercase;">Lagos Hub</h4>
+            <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.6;">15 Logistics Ave, Victoria Island<br/>Lagos, Nigeria</p>
+          </div>
+          <div style="padding:24px;border:1px solid #e8e8e8;border-top:3px solid #D40511;">
+            <h4 style="font-weight:800;font-size:14px;text-transform:uppercase;">Abuja Hub</h4>
+            <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.6;">Plot 22, Wuse Zone 5<br/>Abuja, FCT, Nigeria</p>
+          </div>
+          <div style="padding:24px;border:1px solid #e8e8e8;border-top:3px solid #D40511;">
+            <h4 style="font-weight:800;font-size:14px;text-transform:uppercase;">Port Harcourt Hub</h4>
+            <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.6;">8 Trans-Amadi Road<br/>Port Harcourt, Rivers State</p>
+          </div>
+          <div style="padding:24px;border:1px solid #e8e8e8;border-top:3px solid #D40511;">
+            <h4 style="font-weight:800;font-size:14px;text-transform:uppercase;">Kano Hub</h4>
+            <p style="font-size:13px;color:#666;margin-top:8px;line-height:1.6;">Industrial Road, Bompai<br/>Kano, Kano State</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TRACK PAGE ===================== -->
+<div id="track" class="page">
+  <div class="about-hero" style="min-height:300px;">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&fit=crop&crop=center" alt="Track Shipment" />
+    <div class="about-hero-overlay"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:70px 20px;">
+      <div class="breadcrumb">Home &nbsp;/&nbsp; <span>Track Shipment</span></div>
+      <h1 style="font-size:clamp(26px,5vw,48px);font-weight:900;color:#fff;text-transform:uppercase;line-height:1.1;">Track Your <span style="color:#FFCC00;">Shipment</span></h1>
+    </div>
+  </div>
+
+  <div class="section-pad" style="background:#f5f5f5;">
+    <div class="section-inner" style="max-width:800px;">
+      <div style="background:#FFCC00;padding:28px 32px;margin-bottom:32px;">
+        <h3 style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#1a1a1a;margin-bottom:12px;">📦 Enter Tracking Number</h3>
+        <div class="track-input-row">
+          <input type="text" id="full-track-input" placeholder="e.g. SH-2024-001234" style="flex:1;border:none;padding:14px 16px;font-size:15px;outline:none;" />
+          <button class="track-btn" onclick="doFullTrack()">Track Shipment</button>
+        </div>
+      </div>
+
+      <div id="full-track-result" style="display:none;">
+        <div style="background:#fff;border:1px solid #e8e8e8;">
+          <div style="background:#D40511;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <h3 style="color:#fff;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">Shipment Details</h3>
+            <button onclick="printReceipt()" style="background:#FFCC00;color:#D40511;border:none;padding:10px 22px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;">🖨 Print Receipt</button>
+          </div>
+          <div style="padding:28px;">
+            <div style="background:#FFCC00;padding:16px 20px;margin-bottom:28px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1a1a1a;">Current Status</div>
+              <div style="font-size:22px;font-weight:900;color:#D40511;margin-top:4px;">IN TRANSIT</div>
+              <div style="font-size:13px;color:#333;margin-top:4px;">Last updated: Lagos Sorting Facility — 29 Apr 2026, 08:42 WAT</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+              <div style="padding:12px 0;border-bottom:1px solid #f0f0f0;border-right:1px solid #f0f0f0;padding-right:20px;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Tracking Number</div>
+                <div style="font-size:15px;font-weight:800;color:#1a1a1a;margin-top:4px;">SH-2024-001234</div>
+              </div>
+              <div style="padding:12px 0 12px 20px;border-bottom:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Service</div>
+                <div style="font-size:15px;font-weight:800;color:#1a1a1a;margin-top:4px;">Express Courier</div>
+              </div>
+              <div style="padding:12px 0;border-bottom:1px solid #f0f0f0;border-right:1px solid #f0f0f0;padding-right:20px;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Sender</div>
+                <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-top:4px;">Chukwudi Nnamdi</div>
+              </div>
+              <div style="padding:12px 0 12px 20px;border-bottom:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Recipient</div>
+                <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-top:4px;">Amina Bello</div>
+              </div>
+              <div style="padding:12px 0;border-bottom:1px solid #f0f0f0;border-right:1px solid #f0f0f0;padding-right:20px;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Origin</div>
+                <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-top:4px;">Lagos, Nigeria</div>
+              </div>
+              <div style="padding:12px 0 12px 20px;border-bottom:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Destination</div>
+                <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-top:4px;">Kano, Nigeria</div>
+              </div>
+              <div style="padding:12px 0;border-bottom:1px solid #f0f0f0;border-right:1px solid #f0f0f0;padding-right:20px;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Weight</div>
+                <div style="font-size:14px;font-weight:700;color:#1a1a1a;margin-top:4px;">3.5 kg</div>
+              </div>
+              <div style="padding:12px 0 12px 20px;border-bottom:1px solid #f0f0f0;">
+                <div style="font-size:11px;color:#999;font-weight:700;text-transform:uppercase;">Est. Delivery</div>
+                <div style="font-size:14px;font-weight:700;color:#D40511;margin-top:4px;">30 Apr 2026</div>
+              </div>
+            </div>
+
+            <!-- TIMELINE -->
+            <div style="margin-top:32px;">
+              <h4 style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;color:#1a1a1a;">Shipment History</h4>
+              <div style="position:relative;padding-left:20px;border-left:3px solid #e8e8e8;">
+                <div style="margin-bottom:20px;position:relative;">
+                  <div style="position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:#D40511;border:2px solid #fff;box-shadow:0 0 0 2px #D40511;"></div>
+                  <div style="font-size:13px;font-weight:800;color:#D40511;">IN TRANSIT — Lagos Sorting Facility</div>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">29 Apr 2026, 08:42 WAT</div>
+                </div>
+                <div style="margin-bottom:20px;position:relative;">
+                  <div style="position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:#aaa;border:2px solid #fff;"></div>
+                  <div style="font-size:13px;font-weight:700;color:#1a1a1a;">Picked Up — Victoria Island, Lagos</div>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">28 Apr 2026, 14:15 WAT</div>
+                </div>
+                <div style="position:relative;">
+                  <div style="position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:#aaa;border:2px solid #fff;"></div>
+                  <div style="font-size:13px;font-weight:700;color:#1a1a1a;">Shipment Created</div>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">28 Apr 2026, 11:00 WAT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRACKING MODAL (Hero popup) -->
+<div class="modal-overlay" id="track-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📦 Tracking Result</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="track-status-bar">
+        <div class="status-label">Current Status</div>
+        <div class="status-value">IN TRANSIT</div>
+      </div>
+      <div class="track-info-row"><span class="label">Tracking No.</span><span class="value">SH-2024-001234</span></div>
+      <div class="track-info-row"><span class="label">Service</span><span class="value">Express Courier</span></div>
+      <div class="track-info-row"><span class="label">Origin</span><span class="value">Lagos, Nigeria</span></div>
+      <div class="track-info-row"><span class="label">Destination</span><span class="value">Kano, Nigeria</span></div>
+      <div class="track-info-row"><span class="label">Est. Delivery</span><span class="value" style="color:#D40511;">30 Apr 2026</span></div>
+      <div class="track-info-row"><span class="label">Last Update</span><span class="value">Lagos Sorting Facility</span></div>
+    </div>
+    <div class="modal-footer">
+      <button onclick="printReceipt()" class="btn-red" style="flex:1;">🖨 Print Receipt</button>
+      <button onclick="goToTrackPage()" class="btn-yellow" style="flex:1;text-align:center;">View Full Details →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><span class="footer-logo-text">SWIFTHAUL</span></div>
+      <p class="footer-desc">Nigeria's premier logistics company. Delivering excellence across 220+ countries since 2010. Fast. Reliable. Trusted.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;">
+        <div style="width:36px;height:36px;background:#D40511;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;">f</div>
+        <div style="width:36px;height:36px;background:#D40511;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;">t</div>
+        <div style="width:36px;height:36px;background:#D40511;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;">in</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Express Courier</a></li>
+        <li><a href="#">Air Freight</a></li>
+        <li><a href="#">Road Freight</a></li>
+        <li><a href="#">Warehousing</a></li>
+        <li><a href="#">Supply Chain</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('about',null)">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#" onclick="showPage('contact',null)">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('track',null)">Track Shipment</a></li>
+        <li><a href="#">Get a Quote</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 SwiftHaul Logistics Ltd. All rights reserved. RC: 1234567 | Lagos, Nigeria</div>
+</div>
+
+<!-- PRINT RECEIPT TEMPLATE (hidden) -->
+<div id="print-receipt" style="display:none;">
+  <div style="font-family:Arial,sans-serif;padding:40px;max-width:600px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #D40511;padding-bottom:20px;margin-bottom:24px;">
+      <div><div style="background:#FFCC00;padding:8px 16px;display:inline-block;"><span style="font-size:22px;font-weight:900;color:#D40511;">SWIFTHAUL</span></div><div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#666;margin-top:4px;">SHIPMENT RECEIPT</div></div>
+      <div style="text-align:right;font-size:12px;color:#666;"><div>Date: 29 Apr 2026</div><div>Receipt: RCP-2024-001234</div></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <tr style="background:#f5f5f5;"><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Tracking Number</td><td style="padding:10px;font-weight:800;color:#D40511;">SH-2024-001234</td></tr>
+      <tr><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Status</td><td style="padding:10px;font-weight:800;">IN TRANSIT</td></tr>
+      <tr style="background:#f5f5f5;"><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Sender</td><td style="padding:10px;">Chukwudi Nnamdi</td></tr>
+      <tr><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Recipient</td><td style="padding:10px;">Amina Bello</td></tr>
+      <tr style="background:#f5f5f5;"><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Origin</td><td style="padding:10px;">Lagos, Nigeria</td></tr>
+      <tr><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Destination</td><td style="padding:10px;">Kano, Nigeria</td></tr>
+      <tr style="background:#f5f5f5;"><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Weight</td><td style="padding:10px;">3.5 kg</td></tr>
+      <tr><td style="padding:10px;font-weight:700;text-transform:uppercase;font-size:11px;color:#666;">Est. Delivery</td><td style="padding:10px;font-weight:800;color:#D40511;">30 Apr 2026</td></tr>
+    </table>
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid #e8e8e8;text-align:center;font-size:11px;color:#999;">SwiftHaul Logistics Ltd · 15 Logistics Avenue, Victoria Island, Lagos · +234 800 SWIFTHAUL · www.swifthaul.ng</div>
+  </div>
+</div>
+
+<script>
+  function showPage(page, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleMobile() {
+    $('#mobile-nav').toggleClass('open');
+  }
+  function doTrack() {
+    var val = $('#hero-track-input').val().trim();
+    if (!val) { alert('Please enter a tracking number.'); return; }
+    $('#track-modal').addClass('open');
+  }
+  function doFullTrack() {
+    var val = $('#full-track-input').val().trim();
+    if (!val) { alert('Please enter a tracking number.'); return; }
+    $('#full-track-result').show();
+    $('html,body').animate({ scrollTop: $('#full-track-result').offset().top - 80 }, 400);
+  }
+  function closeModal() {
+    $('#track-modal').removeClass('open');
+  }
+  function goToTrackPage() {
+    closeModal();
+    showPage('track', null);
+    setTimeout(function(){ doFullTrack(); }, 300);
+  }
+  function printReceipt() {
+    var content = document.getElementById('print-receipt').innerHTML;
+    var w = window.open('', '_blank', 'width=700,height=600');
+    w.document.write('<html><head><title>SwiftHaul Shipment Receipt</title></head><body>' + content + '</body></html>');
+    w.document.close();
+    w.print();
+  }
+  function handleContactForm(e) {
+    e.preventDefault();
+    $('#contact-success').show();
+    e.target.reset();
+  }
+  // Close modal on overlay click
+  $('#track-modal').on('click', function(e) {
+    if ($(e.target).is('#track-modal')) closeModal();
+  });
+</script>
+</body>
+</html>
